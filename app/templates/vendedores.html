@@ -1,0 +1,186 @@
+{% extends "base.html" %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='cadastro_de_vendedores.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='vendedores.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<h2>Vendedores</h2>
+
+<div class="products-header">
+
+    <!-- Busca -->
+    <form method="get" action="/vendedores" class="search-box">
+
+        <input 
+            type="text" 
+            name="search" 
+            placeholder="Pesquisar vendedor..."
+            value="{{ request.args.get('search','') }}"
+        >
+
+        <button type="submit">Buscar</button>
+
+    </form>
+
+    <!-- Novo button removed; form is embedded on this page -->
+
+</div>
+
+<!-- Tabela -->
+
+<!-- Formulário embutido (acima da tabela) -->
+<div id="new-seller" class="form-box left-form">
+
+    <h3>{% if seller %}Editar Dados do Vendedor{% else %}Novo Vendedor{% endif %}</h3>
+
+    <form method="post" action="/vendedores/novo">
+
+        {% if seller %}
+            <input type="hidden" name="seller_id" value="{{ seller[0] }}">
+        {% endif %}
+
+        <input 
+            type="text"  
+            name="seller_name"
+            placeholder="Nome do vendedor"
+            value="{% if seller %}{{ seller[1] }}{% endif %}"
+            required
+        >
+
+        <input 
+            type="tel"
+            name="phone"
+            placeholder="Telefone (opcional)"
+            value="{% if seller %}{{ seller[2] or '' }}{% endif %}"
+        >
+
+        <button type="submit" name="action" value="{% if seller %}editar{% else %}novo{% endif %}">
+            {% if seller %}Atualizar Vendedor{% else %}Cadastrar Vendedor{% endif %}
+        </button>
+
+    </form>
+
+</div>
+
+<div id="new-user" class="form-box left-form">
+    <h3>Cadastrar Usuário</h3>
+    <div id="user-register-alert" class="user-register-alert"></div>
+
+    <form id="userRegisterForm">
+        <input
+            type="text"
+            id="registerUser"
+            name="usuario"
+            placeholder="Novo usuário"
+            required
+        >
+
+        <input
+            type="password"
+            id="registerPass"
+            name="senha"
+            placeholder="Senha"
+            required
+        >
+
+        <input
+            type="password"
+            id="registerPassConfirm"
+            name="senha_confirm"
+            placeholder="Confirmar senha"
+            required
+        >
+
+        <button type="submit">Cadastrar Usuário</button>
+    </form>
+</div>
+
+<table class="products-table">
+
+    <tr>
+        <th>ID</th>
+        <th>Nome</th>
+        <th>Telefone</th>
+        <th>Ações</th>
+    </tr>
+
+    {% for seller in data %}
+    <tr>
+        <td>{{ seller[0] }}</td>
+        <td>{{ seller[1] }}</td>
+        <td>{{ seller[2] or "-" }}</td>
+
+        <!-- Ações -->
+        <td class="actions">
+
+            <!-- Editar -->
+            <a href="/vendedores?id={{ seller[0] }}">
+                <button class="btn-edit">Editar</button>
+            </a>
+
+            <!-- Remover -->
+            <a href="/vendedores/remover/{{ seller[0] }}"
+               onclick="return confirm('Deseja realmente remover este vendedor?')">
+                <button class="btn-delete">Remover</button>
+            </a>
+
+        </td>
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    function showUserRegisterAlert(message, type) {
+        const alertBox = document.getElementById('user-register-alert');
+        alertBox.textContent = message;
+        alertBox.className = `user-register-alert show ${type}`;
+
+        setTimeout(() => {
+            alertBox.classList.remove('show');
+        }, 5000);
+    }
+
+    async function handleUserRegister(event) {
+        event.preventDefault();
+
+        const usuario = document.getElementById('registerUser').value.trim();
+        const senha = document.getElementById('registerPass').value;
+        const senhaConfirm = document.getElementById('registerPassConfirm').value;
+
+        if (senha !== senhaConfirm) {
+            showUserRegisterAlert('As senhas não coincidem.', 'error');
+            return;
+        }
+
+        try {
+            const response = await fetch('/register', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ usuario, senha })
+            });
+
+            const data = await response.json();
+            if (data.status) {
+                showUserRegisterAlert(`${data.message} (${data.cargo})`, 'success');
+                document.getElementById('userRegisterForm').reset();
+            } else {
+                showUserRegisterAlert(data.message, 'error');
+            }
+        } catch (error) {
+            showUserRegisterAlert('Erro ao conectar com o servidor.', 'error');
+        }
+    }
+
+    document.getElementById('userRegisterForm').addEventListener('submit', handleUserRegister);
+</script>
+{% endblock %}

@@ -1,0 +1,338 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDV Gold - Login</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #000;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .login-container {
+            background: #1a1a1a;
+            border-radius: 8px;
+            box-shadow: 0 10px 40px rgba(255, 215, 0, 0.3);
+            width: 100%;
+            max-width: 400px;
+            padding: 40px;
+            border: 2px solid #ffd700;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo h1 {
+            color: #ffd700;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .logo p {
+            color: #bbb;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #ffd700;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #333;
+            background: #222;
+            color: #fff;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: border-color 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="password"]:focus {
+            outline: none;
+            border-color: #ffd700;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.2);
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #ffd700;
+            color: #000;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(255, 215, 0, 0.4);
+            background: #ffed4e;
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .alert {
+            padding: 12px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            font-size: 14px;
+            display: none;
+            border-left: 4px solid transparent;
+        }
+
+        .alert.show {
+            display: block;
+        }
+
+        .alert-success {
+            background-color: #1a3a1a;
+            color: #84d684;
+            border-left-color: #4caf50;
+        }
+
+        .alert-error {
+            background-color: #3a1a1a;
+            color: #ff6b6b;
+            border-left-color: #f44336;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .tab-button {
+            flex: 1;
+            padding: 10px;
+            background: #222;
+            color: #ffd700;
+            border: 2px solid #333;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .tab-button.active {
+            background: #ffd700;
+            color: #000;
+            border-color: #ffd700;
+        }
+
+        .panel {
+            display: none;
+        }
+
+        .panel.active {
+            display: block;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 600px) {
+            .login-container {
+                margin: 20px;
+                padding: 30px 20px;
+            }
+
+            .logo h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="logo">
+            <h1>PDV Gold</h1>
+            <p>Sistema de Ponto de Venda</p>
+        </div>
+
+        <div id="alert" class="alert"></div>
+
+        <div id="tabs" class="tabs hidden">
+            <button id="tabLogin" class="tab-button active" type="button" onclick="showTab('login')">Login</button>
+            <button id="tabRegister" class="tab-button" type="button" onclick="showTab('register')">Cadastro</button>
+        </div>
+
+        <div id="panelLogin" class="panel active">
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="loginUser">Usuario:</label>
+                    <input type="text" id="loginUser" name="usuario" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="loginPass">Senha:</label>
+                    <input type="password" id="loginPass" name="senha" required>
+                </div>
+
+                <button type="submit">Entrar</button>
+            </form>
+        </div>
+
+        <div id="panelRegister" class="panel">
+            <form id="registerForm" onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label for="registerUser">Usuario:</label>
+                    <input type="text" id="registerUser" name="usuario" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="registerPass">Senha:</label>
+                    <input type="password" id="registerPass" name="senha" required>
+                </div>
+
+                <button type="submit">Criar primeiro usuario</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function showAlert(message, type = 'error') {
+            const alert = document.getElementById('alert');
+            alert.textContent = message;
+            alert.className = `alert show alert-${type}`;
+
+            setTimeout(() => {
+                alert.classList.remove('show');
+            }, 5000);
+        }
+
+        function showTab(tab) {
+            const tabLogin = document.getElementById('tabLogin');
+            const tabRegister = document.getElementById('tabRegister');
+            const panelLogin = document.getElementById('panelLogin');
+            const panelRegister = document.getElementById('panelRegister');
+
+            if (tab === 'register') {
+                tabRegister.classList.add('active');
+                tabLogin.classList.remove('active');
+                panelRegister.classList.add('active');
+                panelLogin.classList.remove('active');
+            } else {
+                tabLogin.classList.add('active');
+                tabRegister.classList.remove('active');
+                panelLogin.classList.add('active');
+                panelRegister.classList.remove('active');
+            }
+        }
+
+        async function initFirstUserUI() {
+            try {
+                const response = await fetch('/api/check-first-user');
+                const data = await response.json();
+
+                const tabs = document.getElementById('tabs');
+                const panelRegister = document.getElementById('panelRegister');
+                const tabRegister = document.getElementById('tabRegister');
+
+                if (data.is_first_user) {
+                    tabs.classList.remove('hidden');
+                    tabRegister.classList.remove('hidden');
+                    showTab('register');
+                } else {
+                    tabs.classList.add('hidden');
+                    panelRegister.classList.remove('active');
+                }
+            } catch (error) {
+                // If the check fails, keep default login-only view
+            }
+        }
+
+        async function handleLogin(e) {
+            e.preventDefault();
+
+            const usuario = document.getElementById('loginUser').value;
+            const senha = document.getElementById('loginPass').value;
+
+            try {
+                const response = await fetch('/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ usuario, senha })
+                });
+
+                const data = await response.json();
+
+                if (data.status) {
+                    showAlert(data.message, 'success');
+                    setTimeout(() => {
+                        window.location.href = '/';
+                    }, 1500);
+                } else {
+                    showAlert(data.message, 'error');
+                }
+            } catch (error) {
+                showAlert('Erro ao conectar com o servidor', 'error');
+            }
+        }
+
+        async function handleRegister(e) {
+            e.preventDefault();
+
+            const usuario = document.getElementById('registerUser').value;
+            const senha = document.getElementById('registerPass').value;
+
+            try {
+                const response = await fetch('/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ usuario, senha })
+                });
+
+                const data = await response.json();
+
+                if (data.status) {
+                    showAlert(data.message || 'Usuario criado com sucesso', 'success');
+                    setTimeout(() => {
+                        window.location.href = '/';
+                    }, 1500);
+                } else {
+                    showAlert(data.message || 'Erro ao cadastrar usuario', 'error');
+                }
+            } catch (error) {
+                showAlert('Erro ao conectar com o servidor', 'error');
+            }
+        }
+
+        initFirstUserUI();
+    </script>
+</body>
+</html>

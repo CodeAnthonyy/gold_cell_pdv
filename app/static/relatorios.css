@@ -1,0 +1,350 @@
+﻿.relatorios-body {
+  background: #ffffff;
+}
+
+.relatorios-body .sidebar {
+  background: #000000;
+}
+
+.relatorios-body .menu button {
+  background-color: #111111;
+}
+
+.relatorios-body .menu button:hover {
+  background-color: #333333;
+}
+
+.relatorios-main {
+  padding: 0;
+  background: #ffffff;
+  color: #111;
+}
+
+﻿#relatorios-page {
+  padding: 26px 20px 20px;
+  color: #111;
+}
+
+#filtros-bar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 6px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+#filtros-bar input[type='date'] {
+  background: #ffffff;
+  border: 0.5px solid #cfcfcf;
+  border-radius: 8px;
+  padding: 7px 10px;
+  color: #111;
+  font-size: 13px;
+}
+#filtros-bar select {
+  background: #ffffff;
+  border: 0.5px solid #cfcfcf;
+  border-radius: 8px;
+  padding: 7px 10px;
+  color: #111;
+  font-size: 13px;
+}
+#filtros-bar button {
+  background: #f5f5f5;
+  border: 0.5px solid #d0d0d0;
+  border-radius: 8px;
+  color: #333;
+  font-size: 13px;
+  padding: 7px 14px;
+  cursor: pointer;
+  transition: transform 120ms ease, box-shadow 150ms ease, background-color 150ms ease, border-color 150ms ease;
+}
+#filtros-bar button:last-child {
+  background: #FFD700;
+  color: #111;
+  font-weight: 500;
+}
+
+#filtros-bar button:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.btn-feedback {
+  animation: btnPulse 220ms ease;
+}
+
+@keyframes btnPulse {
+  0% { transform: translateY(0) scale(1); box-shadow: 0 0 0 rgba(255, 215, 0, 0.0); }
+  50% { transform: translateY(1px) scale(0.98); box-shadow: 0 0 0 6px rgba(255, 215, 0, 0.12); }
+  100% { transform: translateY(0) scale(1); box-shadow: 0 0 0 rgba(255, 215, 0, 0.0); }
+}
+
+#kpis-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.kpi-card {
+  background: #ffffff;
+  border: 0.5px solid #e0e0e0;
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.kpi-card span {
+  font-size: 22px;
+  font-weight: 500;
+  color: #FFD700;
+}
+.kpi-card label {
+  font-size: 12px;
+  color: #666;
+}
+
+#graficos-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.grafico-box {
+  background: #ffffff;
+  border: 0.5px solid #e0e0e0;
+  border-radius: 10px;
+  padding: 16px;
+}
+.grafico-box h3 {
+  color: #FFD700;
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+#tabela-box {
+  background: #ffffff;
+  border: 0.5px solid #e0e0e0;
+  border-radius: 10px;
+  padding: 16px;
+}
+#tabela-box h3 {
+  color: #FFD700;
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+#tabela-vendas {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+#tabela-vendas th {
+  text-align: left;
+  padding: 8px 10px;
+  color: #666;
+  border-bottom: 0.5px solid #e0e0e0;
+  font-weight: 400;
+}
+#tabela-vendas td {
+  padding: 9px 10px;
+  color: #333;
+  border-bottom: 0.5px solid #f0f0f0;
+}
+#tabela-vendas tr:hover td { background: #f7f7f7; }
+.badge-concluida { color: #5A9A5A; font-size: 11px; }
+.badge-cancelada { color: #CC4444; font-size: 11px; }
+.badge-editada   { color: #CCAA00; font-size: 11px; }
+.btn-acao {
+  background: none;
+  border: 0.5px solid #cccccc;
+  border-radius: 6px;
+  color: #555;
+  font-size: 11px;
+  padding: 3px 8px;
+  cursor: pointer;
+  margin-right: 4px;
+}
+.btn-acao:hover { border-color: #FFD700; color: #FFD700; }
+.btn-cancelar-venda:hover { border-color: #CC4444; color: #CC4444; }
+
+
+.hidden {
+  display: none;
+}
+
+.modal-venda {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 60;
+}
+
+.modal-venda.hidden {
+  display: none;
+}
+
+.modal-venda-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.modal-venda-card {
+  position: relative;
+  width: min(560px, 92vw);
+  max-height: 86vh;
+  overflow: auto;
+  background: #ffffff;
+  color: #111111;
+  border: 0.5px solid #dddddd;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modal-venda-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.modal-venda-header h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.modal-venda-close {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  border: 0.5px solid #cccccc;
+  background: transparent;
+  color: #777777;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.modal-venda-info {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 12px;
+  font-size: 12px;
+  color: #666666;
+}
+
+.modal-venda-info div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  border: 0.5px solid #eeeeee;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: #fafafa;
+}
+
+.modal-venda-info strong {
+  color: #111111;
+  font-weight: 600;
+}
+
+.modal-venda-section h4 {
+  margin: 0 0 6px;
+  font-size: 12px;
+  color: #444444;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.modal-venda-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.modal-venda-linha {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: #f7f7f7;
+}
+
+.modal-venda-linha span {
+  color: #333333;
+}
+
+.modal-venda-linha strong {
+  color: #111111;
+  font-weight: 600;
+}
+
+.modal-venda-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 0.5px solid #eeeeee;
+  background: #fff9e6;
+}
+
+.modal-venda-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-venda {
+  flex: 1;
+  border-radius: 8px;
+  font-size: 12px;
+  padding: 8px;
+  cursor: pointer;
+}
+
+.btn-venda-sec {
+  background: #ffffff;
+  border: 0.5px solid #cccccc;
+  color: #333333;
+}
+
+.btn-venda-primary {
+  background: #FFD700;
+  border: none;
+  color: #111111;
+  font-weight: 600;
+}
+
+@media (max-width: 1100px) {
+  #kpis-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  #graficos-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  #kpis-grid {
+    grid-template-columns: 1fr;
+  }
+  #tabela-vendas {
+    display: block;
+    overflow-x: auto;
+  }
+}
